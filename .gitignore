@@ -1,0 +1,37 @@
+# Dependencias
+node_modules/
+
+# Archivos compilados por TypeScript
+dist/
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Logs
+*.log
+npm-debug.log*
+
+# Cachés y archivos temporales
+*.tsbuildinfo
+coverage/
+
+# Configuraciones privadas
+secrets.json
+config.private.json
+
+# Base de datos futuras
+*.db
+
+# Visual Studio Code
+.vscode/settings.json
+
+# IntelliJ / WebStorm
+.idea/
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+*.swp

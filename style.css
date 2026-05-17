@@ -1,0 +1,472 @@
+/* ============================
+   Variables globales del sistema
+   ============================ */
+:root {
+  --color-fondo: #0f0f13;
+  --color-fondo-secundario: #1a1a24;
+  --color-fondo-tarjeta: #1e1e2e;
+  --color-borde: #2a2a3e;
+  --color-texto-principal: #e8e8f0;
+  --color-texto-secundario: #9090aa;
+  --color-acento: #7c6aff;
+  --color-acento-claro: #a09cff;
+  --color-exito: #4ade80;
+  --color-error: #f87171;
+  --color-advertencia: #fbbf24;
+  --radio-borde: 12px;
+  --radio-borde-grande: 20px;
+  --transicion: all 0.2s ease;
+}
+
+/* ============================
+   Reset y estilos base
+   ============================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto-principal);
+  min-height: 100vh;
+  line-height: 1.6;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(124, 106, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(124, 106, 255, 0.05) 0%, transparent 40%);
+}
+
+/* ============================
+   Contenedor principal
+   ============================ */
+#app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ============================
+   Pantalla de inicio - Encabezado
+   ============================ */
+.encabezado {
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.titulo-principal {
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--color-texto-principal);
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.descripcion {
+  font-size: 1.05rem;
+  color: var(--color-texto-secundario);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ============================
+   Sección de categorías
+   ============================ */
+.seccion-categorias {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.titulo-categorias {
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+.grid-categorias {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+/* ============================
+   Tarjetas de categoría
+   ============================ */
+.tarjeta-categoria {
+  background-color: var(--color-fondo-tarjeta);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio-borde-grande);
+  padding: 2rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  transition: var(--transicion);
+  position: relative;
+  overflow: hidden;
+}
+
+.tarjeta-categoria::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-categoria, #7c6aff), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tarjeta-categoria:hover {
+  border-color: var(--color-categoria, var(--color-acento));
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.tarjeta-categoria:hover::before {
+  opacity: 0.08;
+}
+
+.tarjeta-categoria:active {
+  transform: translateY(-1px);
+}
+
+.icono-categoria {
+  font-size: 3rem;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.nombre-categoria {
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-texto-principal);
+  position: relative;
+  z-index: 1;
+}
+
+.cantidad-preguntas {
+  font-size: 0.8rem;
+  color: var(--color-texto-secundario);
+  background-color: rgba(255, 255, 255, 0.06);
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================
+   Barra de progreso
+   ============================ */
+.contenedor-progreso {
+  background-color: var(--color-fondo-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.info-progreso {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.texto-categoria {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-acento-claro);
+}
+
+.texto-progreso {
+  font-size: 0.85rem;
+  color: var(--color-texto-secundario);
+}
+
+.barra-exterior {
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.barra-interior {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-acento), var(--color-acento-claro));
+  border-radius: 100px;
+  transition: width 0.4s ease;
+}
+
+/* ============================
+   Tarjeta de pregunta
+   ============================ */
+.tarjeta-pregunta {
+  background-color: var(--color-fondo-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde-grande);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.enunciado-pregunta {
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-texto-principal);
+  line-height: 1.5;
+}
+
+/* ============================
+   Opciones de respuesta
+   ============================ */
+.lista-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.opcion-respuesta {
+  background-color: var(--color-fondo-secundario);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1rem 1.25rem;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--color-texto-principal);
+  transition: var(--transicion);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  line-height: 1.4;
+}
+
+.opcion-respuesta:hover {
+  border-color: var(--color-acento);
+  background-color: rgba(124, 106, 255, 0.08);
+}
+
+.opcion-respuesta.seleccionada {
+  border-color: var(--color-acento);
+  background-color: rgba(124, 106, 255, 0.15);
+  color: var(--color-acento-claro);
+  font-weight: 500;
+}
+
+/* ============================
+   Botón de avanzar
+   ============================ */
+.boton-avanzar {
+  background: linear-gradient(135deg, var(--color-acento), #9b8aff);
+  border: none;
+  border-radius: var(--radio-borde);
+  padding: 1rem 1.5rem;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  cursor: pointer;
+  transition: var(--transicion);
+  align-self: flex-end;
+  min-width: 180px;
+}
+
+.boton-avanzar:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 106, 255, 0.4);
+}
+
+.boton-avanzar:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.boton-avanzar:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ============================
+   Pantalla de resultado
+   ============================ */
+.tarjeta-resultado {
+  background-color: var(--color-fondo-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde-grande);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.icono-resultado {
+  font-size: 4rem;
+  animation: aparecerIcono 0.5s ease-out;
+}
+
+@keyframes aparecerIcono {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.titulo-resultado {
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.categoria-resultado {
+  font-size: 0.9rem;
+  color: var(--color-texto-secundario);
+  background-color: rgba(255, 255, 255, 0.06);
+  padding: 0.3rem 1rem;
+  border-radius: 100px;
+}
+
+.contenedor-puntaje {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin: 0.5rem 0;
+}
+
+.numero-puntaje {
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.separador-puntaje {
+  font-size: 2.5rem;
+  color: var(--color-texto-secundario);
+  font-weight: 300;
+}
+
+.total-puntaje {
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: 2.5rem;
+  color: var(--color-texto-secundario);
+  font-weight: 400;
+}
+
+/* Color del puntaje según desempeño */
+.resultado-excelente        .numero-puntaje { color: var(--color-exito); }
+.resultado-bueno            .numero-puntaje { color: var(--color-acento-claro); }
+.resultado-regular          .numero-puntaje { color: var(--color-advertencia); }
+.resultado-necesita-practicar .numero-puntaje { color: var(--color-error); }
+
+.texto-correctas {
+  font-size: 0.95rem;
+  color: var(--color-texto-secundario);
+}
+
+.mensaje-desempeno {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-texto-principal);
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+}
+
+.contenedor-botones {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.boton-reiniciar {
+  background-color: transparent;
+  border: 2px solid var(--color-acento);
+  border-radius: var(--radio-borde);
+  padding: 0.85rem 1.5rem;
+  color: var(--color-acento-claro);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  cursor: pointer;
+  transition: var(--transicion);
+}
+
+.boton-reiniciar:hover {
+  background-color: rgba(124, 106, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+/* ============================
+   Responsive - Tablets y móviles
+   ============================ */
+@media (max-width: 600px) {
+  #app {
+    padding: 1.25rem 1rem;
+    gap: 1.25rem;
+  }
+
+  .encabezado {
+    padding: 1.5rem 0.5rem;
+  }
+
+  .grid-categorias {
+    gap: 0.75rem;
+  }
+
+  .tarjeta-categoria {
+    padding: 1.5rem 1rem;
+  }
+
+  .icono-categoria {
+    font-size: 2.25rem;
+  }
+
+  .nombre-categoria {
+    font-size: 1.1rem;
+  }
+
+  .tarjeta-pregunta {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .enunciado-pregunta {
+    font-size: 1.05rem;
+  }
+
+  .boton-avanzar {
+    align-self: stretch;
+    text-align: center;
+  }
+
+  .numero-puntaje {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .grid-categorias {
+    grid-template-columns: 1fr;
+  }
+}

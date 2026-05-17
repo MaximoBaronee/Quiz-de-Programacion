@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Quiz interactivo de programación sobre HTML, CSS, JavaScript y Python." />
+    <title>Quiz de Programación</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Contenedor donde se renderiza la aplicación por TypeScript -->
+    <div id="app"></div>
+
+    <!--
+      El JS compilado por tsc se carga como módulo ES.
+      Los navegadores modernos soportan type="module" nativamente,
+      por lo que no se necesita ningún bundler.
+    -->
+    <script type="module" src="/dist/main.js"></script>
+  </body>
+</html>
